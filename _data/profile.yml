@@ -3,12 +3,12 @@ name: "Deepak Prajapati"
 short: ""                              # optional text next to the dot in the top bar (e.g. "DEEPAK.AI")
 role: "AI Engineer & Researcher"
 location: "City, Country"
-status: "Available for hire"          # leave "" to hide the badge
+status: "Available for Hire as Werkstudent"          # leave "" to hide the badge
 headline: ["Architecting", "Intelligence."]   # two lines, the second gets the gradient
 summary: >-
   AI engineer and researcher bridging the gap between research and production.
   Specializing in <strong>Large Language Models</strong> and <strong>Retrieval Systems</strong>.
-email: "you@example.com"
+email: "deepprajapati01@gmail.com"
 resume: "/assets/resume.pdf"          # replace this PDF with your own (same name = no edits needed)
 avatar: "/assets/img/avatar.svg"
 links:

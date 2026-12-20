@@ -4,7 +4,7 @@
     <a class="brand{% if p.short == "" %} dot-only{% endif %}" href="{{ '/' | relative_url }}" aria-label="Home"><span class="dot" aria-hidden="true"></span>{{ p.short }}</a>
     <span class="sep" aria-hidden="true"></span>
     <ul class="nav-links">
-      {% assign links = "Index:/,Work:/projects/,Research:/research/,Blog:/blog/,About:/about/" | split: "," %}
+      {% assign links = "Index:/,Work:/projects/,Research:/research/,Blog:/blog/,About:/about/,Contact:/contact/" | split: "," %}
       {% for l in links %}
         {% assign parts = l | split: ":" %}{% assign href = parts[1] %}
         {% if href == "/" %}{% if page.url == "/" or page.url == "/index.html" %}{% assign cur = true %}{% else %}{% assign cur = false %}{% endif %}

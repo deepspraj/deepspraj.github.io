@@ -1,0 +1,30 @@
+---
+title: Contact
+subtitle: Have a role, a project or a question? Send me a message.
+---
+{% assign p = site.data.profile %}
+<div class="contact-grid">
+  <form class="contact-card" id="contact-form" data-to="{{ p.email }}" action="mailto:{{ p.email }}" method="post" enctype="text/plain">
+    <div class="form-row">
+      <div class="field"><label for="c-name">Name</label><input id="c-name" name="name" type="text" autocomplete="name" placeholder="Your name" required></div>
+      <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required></div>
+    </div>
+    <div class="field"><label for="c-subject">Subject</label><input id="c-subject" name="subject" type="text" placeholder="Werkstudent position, collaboration, ..."></div>
+    <div class="field"><label for="c-message">Message</label><textarea id="c-message" name="message" placeholder="Tell me a bit about it..." required></textarea></div>
+    <div class="form-foot">
+      <p class="form-note">Sending opens your email app with the message ready to go.</p>
+      <button class="btn btn-light btn-send" type="submit">Send message {% include icon.html name="send" %}</button>
+    </div>
+    <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+  </form>
+
+  <aside>
+    <h2 class="label-head" style="margin-top:0">Other ways to reach me</h2>
+    <ul class="reach">
+      {% if p.email != "" %}<li><a href="mailto:{{ p.email }}">{% include icon.html name="mail" %}<span>Email<small>{{ p.email }}</small></span></a></li>{% endif %}
+      {% if p.links.linkedin != "" %}<li><a href="https://www.linkedin.com/in/{{ p.links.linkedin }}/">{% include icon.html name="linkedin" %}<span>LinkedIn<small>in/{{ p.links.linkedin }}</small></span></a></li>{% endif %}
+      {% if p.links.github != "" %}<li><a href="https://github.com/{{ p.links.github }}">{% include icon.html name="github" %}<span>GitHub<small>@{{ p.links.github }}</small></span></a></li>{% endif %}
+      {% if p.resume != "" %}<li><a href="{{ p.resume | relative_url }}" download>{% include icon.html name="download" %}<span>Resume<small>PDF download</small></span></a></li>{% endif %}
+    </ul>
+  </aside>
+</div>

@@ -11,6 +11,9 @@
     localStorage.setItem("theme", next);
   });
 
+  // Footer year: show the visitor's current year (the build year stays as a fallback without JS)
+  document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+
   // Print button on the resume page
   document.querySelectorAll("[data-print]").forEach(function (b) {
     b.addEventListener("click", function () { window.print(); });
@@ -71,6 +74,27 @@
       requestAnimationFrame(follow);
     })();
   }
+
+  // Back-to-top button: appears after scrolling down
+  var toTop = document.querySelector(".to-top");
+  if (toTop) {
+    var onScroll = function () { toTop.classList.toggle("show", window.scrollY > 400); };
+    window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+    toTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); });
+  }
+
+  // Contact form: opens the visitor's email app with the message filled in
+  var form = document.getElementById("contact-form");
+  if (form) form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    var f = form.elements, to = form.dataset.to;
+    var subject = (f.subject.value || "Message from your portfolio") + " (from " + f.name.value + ")";
+    var body = f.message.value + "\n\n---\n" + f.name.value + "\n" + f.email.value;
+    window.location.href = "mailto:" + to + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    var s = document.getElementById("form-status");
+    if (s) s.textContent = "Your email app should open with the message ready. Just press Send. If nothing opened, email " + to + " directly.";
+  });
 
   // Tag filters on the Work and Blog pages
   document.querySelectorAll(".filter").forEach(function (bar) {
