@@ -1,0 +1,24 @@
+---
+title: Research
+subtitle: Papers, preprints and talks.
+---
+<!-- Add a short research statement here, then list papers in _data/publications.yml. -->
+<p class="prose">My research looks at how to make large language models more reliable: how we evaluate
+them, how retrieval changes what they know, and how they fail. Replace this with your own statement.</p>
+
+{% capture me %}<strong>{{ site.data.profile.name }}</strong>{% endcapture %}
+{% assign by_year = site.data.publications | group_by: "year" | sort: "name" | reverse %}
+{% for y in by_year %}
+<h2 class="label-head">{{ y.name }}</h2>
+<ol class="pubs">
+  {% for pub in y.items %}
+  <li class="pub">
+    <h3>{{ pub.title }}</h3>
+    <p class="authors">{{ pub.authors | replace: site.data.profile.name, me }}</p>
+    <p class="mono muted small">{{ pub.venue }}</p>
+    {% if pub.note != "" %}<p class="muted">{{ pub.note }}</p>{% endif %}
+    {% if pub.paper != "" or pub.code != "" %}<p class="chips-mono">{% if pub.paper != "" %}<a href="{{ pub.paper }}">Paper</a>{% endif %}{% if pub.code != "" %}<a href="{{ pub.code }}">Code</a>{% endif %}</p>{% endif %}
+  </li>
+  {% endfor %}
+</ol>
+{% endfor %}

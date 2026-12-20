@@ -1,0 +1,14 @@
+---
+title: Selected works
+subtitle: Engineering solutions for hard, real-world problems.
+---
+{% assign all_tags = "" | split: "" %}
+{% for pr in site.data.projects %}{% assign all_tags = all_tags | concat: pr.tags %}{% endfor %}
+{% assign all_tags = all_tags | uniq | sort %}
+<div class="filter" role="group" aria-label="Filter projects by tag">
+  <button type="button" class="chip-btn active" data-filter="all">All</button>
+  {% for t in all_tags %}<button type="button" class="chip-btn" data-filter="{{ t | slugify }}">{{ t }}</button>{% endfor %}
+</div>
+<div class="bento">
+  {% for pr in site.data.projects %}{% if forloop.first %}{% include project-card.html big=true %}{% else %}{% include project-card.html %}{% endif %}{% endfor %}
+</div>

@@ -1,0 +1,35 @@
+---
+layout: default
+title: Home
+---
+{% assign p = site.data.profile %}
+<section class="hero reveal">
+  {% if p.status != "" %}<p class="badge"><span class="dot pulse" aria-hidden="true"></span>{{ p.status }}</p>{% endif %}
+  <h1 class="display"><span>{{ p.headline[0] }}</span><span class="grad">{{ p.headline[1] }}</span></h1>
+  <p class="lead hero-lead">{{ p.summary }}</p>
+  <div class="cta">
+    <a class="btn btn-light" href="{{ '/projects/' | relative_url }}">View my work {% include icon.html name="right" %}</a>
+    {% if p.resume != "" %}<a class="btn btn-ghost" href="{{ p.resume | relative_url }}" download>{% include icon.html name="download" %} Download resume</a>{% endif %}
+    {% if p.links.github != "" %}<a class="btn-link" href="https://github.com/{{ p.links.github }}">{% include icon.html name="github" %} GitHub</a>{% endif %}
+  </div>
+</section>
+
+<section class="stats reveal" aria-label="Highlights">
+  {% for s in p.stats %}
+  <div class="stat"><p class="stat-num"><span data-count="{{ s.value }}">{{ s.value }}</span><span class="accent">{{ s.suffix }}</span></p><p class="label">{{ s.label }}</p></div>
+  {% endfor %}
+</section>
+
+<section class="section reveal">
+  <div class="section-head"><h2>Selected work</h2><a class="btn-link" href="{{ '/projects/' | relative_url }}">All projects {% include icon.html name="right" %}</a></div>
+  {% assign featured = site.data.projects | where: "featured", true %}
+  <div class="bento">
+    {% for pr in featured limit:3 %}{% if forloop.first %}{% include project-card.html big=true %}{% else %}{% include project-card.html %}{% endif %}{% endfor %}
+  </div>
+</section>
+
+<section class="section reveal">
+  <div class="section-head"><h2>Latest writing</h2><a class="btn-link" href="{{ '/blog/' | relative_url }}">All posts {% include icon.html name="right" %}</a></div>
+  <div class="post-list">{% for post in site.posts limit:3 %}{% include post-row.html %}{% endfor %}</div>
+  {% if site.posts.size == 0 %}<p class="muted">No posts yet.</p>{% endif %}
+</section>

@@ -1,0 +1,16 @@
+---
+title: Blog
+subtitle: Notes on AI engineering, research and things I'm learning.
+---
+{% assign tags = site.tags | sort %}
+{% if tags.size > 0 %}
+<div class="filter" role="group" aria-label="Filter posts by tag">
+  <button type="button" class="chip-btn active" data-filter="all">All</button>
+  {% for t in tags %}<button type="button" class="chip-btn" data-filter="{{ t[0] | slugify }}" id="{{ t[0] | slugify }}">{{ t[0] }} <small>{{ t[1].size }}</small></button>{% endfor %}
+</div>
+{% endif %}
+<div class="post-list" id="post-list">
+{% for post in site.posts %}{% include post-row.html %}{% endfor %}
+</div>
+{% if site.posts.size == 0 %}<p class="muted">No posts yet. Add a Markdown file to <code>_posts/</code>.</p>{% endif %}
+<p class="mono muted small">Subscribe with <a href="{{ '/feed.xml' | relative_url }}">RSS</a>.</p>

@@ -1,0 +1,48 @@
+---
+title: About & stack
+subtitle: Background, tools of the trade, and where I've worked.
+---
+{% assign p = site.data.profile %}
+<div class="about-intro">
+  <img class="avatar" src="{{ p.avatar | relative_url }}" alt="Photo of {{ p.name }}" width="96" height="96">
+  <div>
+    <!-- Write your story here as HTML paragraphs. -->
+    <p>I'm an AI engineer and researcher. Replace this paragraph with a few sentences about what you
+    work on, what drew you to the field, and what you want to do next.</p>
+    <p class="muted">{{ p.role }} · {{ p.location }}</p>
+    {% if p.resume != "" %}<p class="cta"><a class="btn btn-light" href="{{ p.resume | relative_url }}" download>{% include icon.html name="download" %} Download resume (PDF)</a> <a class="btn-link" href="{{ '/resume/' | relative_url }}">View online {% include icon.html name="right" %}</a></p>{% endif %}
+  </div>
+</div>
+
+<h2 class="label-head">Research interests</h2>
+<div class="chips-mono big">{% for i in p.interests %}<span>{{ i }}</span>{% endfor %}</div>
+
+<div class="stack-grid">
+  {% for g in p.skills %}
+  <section>
+    <h2 class="label-head">{{ g.group }}</h2>
+    <ul class="skill-list">
+      {% for s in g.items %}<li><span class="skill-name">{% if s.icon and site.data.stack_icons[s.icon] %}{% capture logo %}stack/{{ s.icon }}.svg{% endcapture %}{% include {{ logo }} %}{% else %}{% include icon.html name="cube" class="logo" %}{% endif %}{{ s.name }}</span><span class="bar" role="img" aria-label="{{ s.level }} out of 100"><span style="--w: {{ s.level }}%"></span></span></li>{% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+</div>
+
+<h2 class="label-head">Experience log</h2>
+<ol class="log">
+  {% for e in p.experience %}
+  <li{% if forloop.first %} class="current"{% endif %}>
+    <p class="mono muted">{{ e.period }}</p>
+    <h3 class="mono">{{ e.role }}</h3>
+    <p class="accent-text">{{ e.org }}</p>
+    <p class="mono muted small">{{ e.detail }}</p>
+  </li>
+  {% endfor %}
+</ol>
+
+<h2 class="label-head">Education</h2>
+<ol class="log">
+  {% for e in p.education %}
+  <li><p class="mono muted">{{ e.period }}</p><h3 class="mono">{{ e.degree }}</h3><p class="accent-text">{{ e.school }}</p></li>
+  {% endfor %}
+</ol>

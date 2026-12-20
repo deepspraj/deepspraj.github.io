@@ -1,0 +1,47 @@
+# ------------------------------------------------------------------
+# Site settings. Edit these first, then edit the files in _data/.
+# ------------------------------------------------------------------
+title: "Deepak Prajapati"
+tagline: "AI Engineer & Researcher"
+description: >-
+  Personal site of Deepak Prajapati: AI engineering, machine learning research,
+  projects and writing.
+author: "Deepak Prajapati"
+# For a user site (repo named <username>.github.io) keep baseurl empty.
+# For a project site (repo named e.g. "portfolio") set baseurl: "/portfolio".
+url: "https://deepspraj.github.io"
+baseurl: ""
+lang: en
+
+# Everything below runs natively on GitHub Pages. No external services.
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  math_engine: null
+
+permalink: /blog/:year/:month/:title/
+excerpt_separator: "<!--more-->"
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+feed:
+  path: feed.xml
+
+defaults:
+  - scope: { path: "", type: "posts" }
+    values: { layout: post }
+  - scope: { path: "" }
+    values: { layout: page }
+
+exclude:
+  - README.md
+  - WRITING-GUIDE.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .bundle
