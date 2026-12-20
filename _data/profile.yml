@@ -1,6 +1,6 @@
 # Your details. The home, about, stack and resume pages all read from here.
 name: "Deepak Prajapati"
-short: "DEEPAK.AI"                     # brand shown in the top bar
+short: ""                              # optional text next to the dot in the top bar (e.g. "DEEPAK.AI")
 role: "AI Engineer & Researcher"
 location: "City, Country"
 status: "Available for hire"          # leave "" to hide the badge

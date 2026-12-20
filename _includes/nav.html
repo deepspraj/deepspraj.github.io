@@ -1,7 +1,7 @@
 {% assign p = site.data.profile %}
 <header class="topbar">
   <nav class="pill-nav" aria-label="Main">
-    <a class="brand" href="{{ '/' | relative_url }}"><span class="dot" aria-hidden="true"></span>{{ p.short }}</a>
+    <a class="brand{% if p.short == "" %} dot-only{% endif %}" href="{{ '/' | relative_url }}" aria-label="Home"><span class="dot" aria-hidden="true"></span>{{ p.short }}</a>
     <span class="sep" aria-hidden="true"></span>
     <ul class="nav-links">
       {% assign links = "Index:/,Work:/projects/,Research:/research/,Blog:/blog/,About:/about/" | split: "," %}
@@ -13,7 +13,7 @@
       {% endfor %}
     </ul>
     <span class="sep" aria-hidden="true"></span>
-    {% if p.resume != "" %}<a class="icon-btn" href="{{ p.resume | relative_url }}" download aria-label="Download resume" title="Download resume">{% include icon.html name="download" %}</a>{% endif %}
-    <button class="icon-btn theme-toggle" type="button" aria-label="Switch light or dark theme" title="Theme">{% include icon.html name="sun" %}</button>
+    {% if p.resume != "" %}<a class="icon-btn" href="{{ p.resume | relative_url }}" download aria-label="Download resume" data-tip="Resume">{% include icon.html name="download" %}</a>{% endif %}
+    <button class="icon-btn theme-toggle" type="button" aria-label="Switch light or dark theme" data-tip="Theme">{% include icon.html name="sun" %}</button>
   </nav>
 </header>
