@@ -1,0 +1,30 @@
+---
+layout: default
+---
+{% assign p = site.data.profile %}
+<article class="resume reveal">
+  <div class="resume-actions no-print">
+    <a class="btn btn-light" href="{{ p.resume | relative_url }}" download>{% include icon.html name="download" %} Download PDF</a>
+    <button class="btn btn-ghost" type="button" data-print>Print / save as PDF</button>
+  </div>
+  <div class="resume-sheet">
+    <header>
+      <h1>{{ p.name }}</h1>
+      <p class="accent-text">{{ p.role }}</p>
+      <p class="mono muted small">{{ p.location }}{% if p.email != "" %} · {{ p.email }}{% endif %}{% if p.links.github != "" %} · github.com/{{ p.links.github }}{% endif %}{% if p.links.linkedin != "" %} · linkedin.com/in/{{ p.links.linkedin }}{% endif %}</p>
+    </header>
+    <section><h2 class="label-head">Summary</h2><p>{{ p.summary }}</p></section>
+    <section><h2 class="label-head">Experience</h2>
+      {% for e in p.experience %}<div class="r-item"><div class="r-row"><span><strong>{{ e.role }}</strong>, {{ e.org }}</span><span class="mono muted small">{{ e.period }}</span></div><p>{{ e.detail }}</p></div>{% endfor %}
+    </section>
+    <section><h2 class="label-head">Education</h2>
+      {% for e in p.education %}<div class="r-item"><div class="r-row"><span><strong>{{ e.degree }}</strong>, {{ e.school }}</span><span class="mono muted small">{{ e.period }}</span></div></div>{% endfor %}
+    </section>
+    <section><h2 class="label-head">Skills</h2>
+      {% for g in p.skills %}<p><strong>{{ g.group }}:</strong> {% for s in g.items %}{{ s.name }}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>{% endfor %}
+    </section>
+    {% if site.data.publications.size > 0 %}<section><h2 class="label-head">Selected publications</h2>
+      {% for pub in site.data.publications limit:5 %}<p>{{ pub.authors }}. <em>{{ pub.title }}</em>. {{ pub.venue }}.</p>{% endfor %}
+    </section>{% endif %}
+  </div>
+</article>

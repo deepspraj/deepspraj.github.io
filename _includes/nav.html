@@ -1,0 +1,19 @@
+{% assign p = site.data.profile %}
+<header class="topbar">
+  <nav class="pill-nav" aria-label="Main">
+    <a class="brand" href="{{ '/' | relative_url }}"><span class="dot" aria-hidden="true"></span>{{ p.short }}</a>
+    <span class="sep" aria-hidden="true"></span>
+    <ul class="nav-links">
+      {% assign links = "Index:/,Work:/projects/,Research:/research/,Blog:/blog/,About:/about/" | split: "," %}
+      {% for l in links %}
+        {% assign parts = l | split: ":" %}{% assign href = parts[1] %}
+        {% if href == "/" %}{% if page.url == "/" or page.url == "/index.html" %}{% assign cur = true %}{% else %}{% assign cur = false %}{% endif %}
+        {% else %}{% if page.url contains href %}{% assign cur = true %}{% else %}{% assign cur = false %}{% endif %}{% endif %}
+        <li><a href="{{ href | relative_url }}"{% if cur %} aria-current="page"{% endif %}>{{ parts[0] }}</a></li>
+      {% endfor %}
+    </ul>
+    <span class="sep" aria-hidden="true"></span>
+    {% if p.resume != "" %}<a class="icon-btn" href="{{ p.resume | relative_url }}" download aria-label="Download resume" title="Download resume">{% include icon.html name="download" %}</a>{% endif %}
+    <button class="icon-btn theme-toggle" type="button" aria-label="Switch light or dark theme" title="Theme">{% include icon.html name="sun" %}</button>
+  </nav>
+</header>

@@ -1,0 +1,15 @@
+# Papers, preprints and talks. Newest first. Remove the examples.
+- title: "An Example Paper Title on Reliable Language Models"
+  authors: "Deepak Prajapati, Co-Author, Advisor"
+  venue: "Workshop on Example Topics, 2025"
+  year: 2025
+  paper: ""        # link to PDF or arXiv
+  code: ""         # link to code
+  note: "Example entry. Replace with your own work."
+- title: "Another Example: Evaluating Retrieval Pipelines"
+  authors: "Co-Author, Deepak Prajapati"
+  venue: "arXiv preprint, 2024"
+  year: 2024
+  paper: ""
+  code: ""
+  note: ""

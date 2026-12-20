@@ -1,0 +1,69 @@
+# Your details. The home, about, stack and resume pages all read from here.
+name: "Deepak Prajapati"
+short: "DEEPAK.AI"                     # brand shown in the top bar
+role: "AI Engineer & Researcher"
+location: "City, Country"
+status: "Available for hire"          # leave "" to hide the badge
+headline: ["Architecting", "Intelligence."]   # two lines, the second gets the gradient
+summary: >-
+  AI engineer and researcher bridging the gap between research and production.
+  Specializing in <strong>Large Language Models</strong> and <strong>Retrieval Systems</strong>.
+email: "you@example.com"
+resume: "/assets/resume.pdf"          # replace this PDF with your own (same name = no edits needed)
+avatar: "/assets/img/avatar.svg"
+links:
+  github: "deepspraj"
+  linkedin: "deepspraj"
+  scholar: ""
+  x: ""
+  huggingface: ""
+
+stats:
+  - { value: "5", suffix: "+", label: "Years exp." }
+  - { value: "40", suffix: "+", label: "Models shipped" }
+  - { value: "99", suffix: "%", label: "Uptime" }
+  - { value: "12", suffix: "", label: "Publications" }
+
+interests:
+  - Large language models
+  - Retrieval-augmented generation
+  - AI evaluation & safety
+  - ML systems & MLOps
+
+# Skill bars on the About page. level is 0 to 100.
+# icon: a logo key from _data/stack_icons.yml (pytorch, docker, kubernetes, python, ...). Leave it out for a plain icon.
+skills:
+  - group: "Core intelligence"
+    items:
+      - { name: "PyTorch", icon: pytorch, level: 95 }
+      - { name: "TensorFlow", icon: tensorflow, level: 85 }
+      - { name: "Transformers", icon: huggingface, level: 92 }
+      - { name: "LangChain", icon: langchain, level: 85 }
+  - group: "Infrastructure"
+    items:
+      - { name: "Docker", icon: docker, level: 90 }
+      - { name: "Kubernetes", icon: kubernetes, level: 78 }
+      - { name: "Google Cloud", icon: googlecloud, level: 80 }
+      - { name: "NVIDIA CUDA", icon: nvidia, level: 75 }
+
+experience:
+  - role: "Senior AI Engineer"
+    org: "Company"
+    period: "2023 to present"
+    detail: "Lead the retrieval team. Shipped LLM features serving 50k daily users."
+  - role: "ML Engineer"
+    org: "Another Company"
+    period: "2021 to 2023"
+    detail: "Optimized vision models for edge devices, cutting latency by 40%."
+  - role: "Research Assistant"
+    org: "University Lab"
+    period: "2019 to 2021"
+    detail: "Representation learning and model evaluation."
+
+education:
+  - degree: "M.S. in Computer Science"
+    school: "University"
+    period: "2019 to 2021"
+  - degree: "B.S. in Computer Science"
+    school: "University"
+    period: "2015 to 2019"

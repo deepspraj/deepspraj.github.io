@@ -1,0 +1,11 @@
+<article class="bento-card tint-{{ pr.tint | default: 'indigo' }}{% if include.big %} big{% endif %}" data-tags="{% for t in pr.tags %}{{ t | slugify }} {% endfor %}">
+  <div class="bento-art">{% include icon.html name=pr.icon class="art-icon" %}</div>
+  <div class="bento-body">
+    <div class="bento-head">
+      <h3><a href="{{ pr.demo | default: pr.repo }}" class="stretched">{{ pr.name }}</a></h3>
+      <span class="arrow-btn">{% include icon.html name="arrow" %}</span>
+    </div>
+    <p>{{ pr.description }}</p>
+    <div class="chips-mono">{% for t in pr.tags %}<span>{{ t }}</span>{% endfor %}</div>
+  </div>
+</article>

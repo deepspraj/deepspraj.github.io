@@ -1,0 +1,42 @@
+# Your projects. The first "featured" project gets the big card on the Work page.
+# icon: brain | eye | chart | bot | cube | flask     tint: indigo | green | amber | rose | cyan
+- name: "Nexus RAG"
+  description: "Retrieval-augmented LLM pipeline that cut hallucinations in internal Q&A by 60%."
+  tags: [LangChain, Vector DB, Evals]
+  repo: "https://github.com/your-username/nexus-rag"
+  demo: ""
+  icon: brain
+  tint: indigo
+  featured: true
+- name: "VisionGuard"
+  description: "Real-time defect detection running on edge devices."
+  tags: [PyTorch, TensorRT]
+  repo: "https://github.com/your-username/visionguard"
+  demo: ""
+  icon: eye
+  tint: green
+  featured: true
+- name: "Forecast-LSTM"
+  description: "Time-series forecasting engine with uncertainty estimates."
+  tags: [LSTM, Time series]
+  repo: "https://github.com/your-username/forecast-lstm"
+  demo: ""
+  icon: chart
+  tint: amber
+  featured: true
+- name: "Agent Playground"
+  description: "Experiments with tool-using LLM agents and how they fail."
+  tags: [Agents, LLM]
+  repo: "https://github.com/your-username/agent-playground"
+  demo: ""
+  icon: bot
+  tint: rose
+  featured: false
+- name: "tiny-transformer"
+  description: "A from-scratch transformer in PyTorch, written to teach the core ideas."
+  tags: [PyTorch, Education]
+  repo: "https://github.com/your-username/tiny-transformer"
+  demo: ""
+  icon: cube
+  tint: cyan
+  featured: false
