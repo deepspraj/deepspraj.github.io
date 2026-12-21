@@ -9,7 +9,7 @@
   --grad-from: #f5f5f7; --grad-to: #77777f;
   --btn-bg: #ececef; --btn-fg: #0b0b10;
   --glow-1: rgba(84,70,220,.20); --glow-2: rgba(150,60,180,.10);
-  --star: 200,200,255; --star-accent: 130,128,255; --star-dot: .6; --star-line: .14; --code-bg: rgba(255,255,255,.03);
+  --star: 200,200,255; --star-accent: 130,128,255; --star-dot: .55; --star-line: .12; --code-bg: rgba(255,255,255,.03);
 }
 [data-theme="light"] {
   --bg: #f7f7f9; --surface: rgba(0,0,0,.02); --surface-2: rgba(0,0,0,.04);
@@ -19,7 +19,7 @@
   --grad-from: #111116; --grad-to: #8a8a95;
   --btn-bg: #111116; --btn-fg: #fff;
   --glow-1: rgba(83,82,224,.10); --glow-2: rgba(200,80,200,.06);
-  --star: 10,10,20; --star-accent: 83,82,224; --star-dot: .65; --star-line: .22; --code-bg: rgba(0,0,0,.03);
+  --star: 10,10,20; --star-accent: 83,82,224; --star-dot: .55; --star-line: .18; --code-bg: rgba(0,0,0,.03);
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scrollbar-width: none; -ms-overflow-style: none; }
