@@ -29,12 +29,12 @@
   var c = document.getElementById("stars");
   if (c && c.getContext) {
     var ctx = c.getContext("2d"), pts = [], pulses = [], w, h, dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var mouse = { x: -9999, y: -9999 }, LINK = 96, LINK2 = LINK * LINK, HUB2 = 136 * 136, MOUSE2 = 200 * 200;
+    var mouse = { x: -9999, y: -9999 }, LINK = 88, LINK2 = LINK * LINK, HUB2 = 125 * 125, MOUSE2 = 200 * 200;
     function size() {
       w = c.clientWidth; h = c.clientHeight; c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var n = Math.round(Math.max(25, Math.min(100, w * h / 13333))); pts = []; pulses = [];
+      var n = Math.round(Math.max(18, Math.min(70, w * h / 19000))); pts = []; pulses = [];
       for (var i = 0; i < n; i++) {
-        var hub = Math.random() < 0.03;
+        var hub = Math.random() < 0.02;
         pts.push({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * (hub ? .12 : .22), vy: (Math.random() - .5) * (hub ? .12 : .22),
                    r: hub ? Math.random() * 1.6 + 2.6 : Math.random() * 1.3 + .5, hub: hub, ph: Math.random() * 6.28 });
       }
@@ -62,7 +62,7 @@
             ctx.strokeStyle = "rgba(" + ((p.hub && q.hub) ? acc : rgb) + "," + a + ")";
             ctx.lineWidth = (p.hub && q.hub) ? 1.2 : .8;
             ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
-            if (!reduce && pulses.length < 3 && Math.random() < 0.0004) pulses.push({ a: p, b: q, k: 0, s: .006 + Math.random() * .01 });
+            if (!reduce && pulses.length < 2 && Math.random() < 0.0004) pulses.push({ a: p, b: q, k: 0, s: .006 + Math.random() * .01 });
           }
         }
         // links to the mouse
