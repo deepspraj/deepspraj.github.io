@@ -136,13 +136,34 @@
 
   // Contact form: opens the visitor's email app with the message filled in
   var form = document.getElementById("contact-form");
+  function fieldError(el) {
+    if (el.validity.valueMissing) return el.dataset.msg || "Please fill this in";
+    if (el.validity.typeMismatch) return el.dataset.msgType || "Please check this";
+    return "";
+  }
+  function showError(el) {
+    var box = el.parentElement.querySelector(".field-error"), msg = fieldError(el);
+    el.classList.toggle("is-error", !!msg);
+    el.setAttribute("aria-invalid", msg ? "true" : "false");
+    if (box) { box.textContent = msg; box.classList.toggle("show", !!msg); }
+    return !msg;
+  }
   if (form) form.querySelectorAll("input, textarea").forEach(function (el) {
-    el.addEventListener("blur", function () { if (el.value !== "") el.classList.add("touched"); });
+    el.addEventListener("blur", function () { if (el.value !== "") { el.classList.add("touched"); showError(el); } });
+    el.addEventListener("input", function () { if (el.classList.contains("is-error")) showError(el); });
   });
   if (form) form.addEventListener("submit", function (e) {
     e.preventDefault();
-    form.querySelectorAll("input, textarea").forEach(function (el) { el.classList.add("touched"); });
-    if (!form.reportValidity()) return;
+    var first = null;
+    form.querySelectorAll("input[required], textarea[required], input[type=email]").forEach(function (el) {
+      el.classList.add("touched");
+      if (!showError(el) && !first) first = el;
+    });
+    if (first) {
+      first.focus();
+      var card = form; card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
+      return;
+    }
     var f = form.elements, to = form.dataset.to;
     var subject = (f.subject.value || "Message from your portfolio") + " (from " + f.name.value + ")";
     var body = f.message.value + "\n\n---\n" + f.name.value + "\n" + f.email.value;

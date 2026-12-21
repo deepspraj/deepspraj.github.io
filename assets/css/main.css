@@ -283,7 +283,18 @@ pre code { background: none; border: 0; padding: 0; font-size: inherit; }
 .field textarea { min-height: 170px; resize: vertical; line-height: 1.6; }
 .field input::placeholder, .field textarea::placeholder { color: var(--faint); }
 .field input:focus, .field textarea:focus, .field select:focus { outline: none; border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent); }
-.field .touched:invalid { border-color: #f43f5e; box-shadow: 0 0 0 3px rgba(244,63,94,.12); }
+/* Form error colour: change these three values to recolour all form errors */
+:root, [data-theme="dark"] { --err: 109,108,246; --err-text: #a5a4ff; --err-badge: linear-gradient(135deg, #6d6cf6, #22d3ee 55%, #c084fc); }
+[data-theme="light"] { --err: 83,82,224; --err-text: #4b4ad6; --err-badge: linear-gradient(135deg, #5352e0, #0ea5c6 55%, #a855f7); }
+.field .is-error, .field .is-error:focus { border-color: rgb(var(--err)) !important; box-shadow: 0 0 0 4px rgba(var(--err),.16), 0 0 18px -4px rgba(var(--err),.6) !important; }
+.field-error { display: flex; align-items: center; gap: .5rem; margin: 0; max-height: 0; opacity: 0; overflow: hidden; transform: translateY(-4px);
+  font: 500 .74rem/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .04em; color: var(--err-text);
+  transition: max-height .25s, opacity .25s, transform .25s, margin .25s; }
+.field-error.show { max-height: 3rem; opacity: 1; transform: none; margin-top: .1rem; }
+.field-error::before { content: "!"; display: grid; place-items: center; flex: none; width: 18px; height: 18px; border-radius: 50%;
+  font-weight: 700; font-size: .7rem; color: #fff; background: var(--err-badge); box-shadow: 0 0 10px rgba(var(--err),.6); }
+.contact-card.shake { animation: shake .4s cubic-bezier(.36,.07,.19,.97); }
+@keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
 /* Light mode: solid, frosted cards and white inputs so the network doesn't show through */
 [data-theme="light"] .reach a, [data-theme="light"] .pub, [data-theme="light"] .resume-sheet {
   background: rgba(255,255,255,.88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);

@@ -4,13 +4,13 @@ subtitle: Have a role, a project or a question? Send me a message.
 ---
 {% assign p = site.data.profile %}
 <div class="contact-grid">
-  <form class="contact-card" id="contact-form" data-to="{{ p.email }}" action="mailto:{{ p.email }}" method="post" enctype="text/plain">
+  <form class="contact-card" id="contact-form" data-to="{{ p.email }}" action="mailto:{{ p.email }}" method="post" enctype="text/plain" novalidate>
     <div class="form-row">
-      <div class="field"><label for="c-name">Name</label><input id="c-name" name="name" type="text" autocomplete="name" placeholder="Your name" required></div>
-      <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required></div>
+      <div class="field"><label for="c-name">Name</label><input id="c-name" name="name" type="text" autocomplete="name" placeholder="Your name" required data-msg="Please tell me your name"><p class="field-error" aria-live="polite"></p></div>
+      <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required data-msg="Please enter your email" data-msg-type="That email doesn't look right"><p class="field-error" aria-live="polite"></p></div>
     </div>
     <div class="field"><label for="c-subject">Subject</label><input id="c-subject" name="subject" type="text" placeholder="Werkstudent position, collaboration, ..."></div>
-    <div class="field"><label for="c-message">Message</label><textarea id="c-message" name="message" placeholder="Tell me a bit about it..." required></textarea></div>
+    <div class="field"><label for="c-message">Message</label><textarea id="c-message" name="message" placeholder="Tell me a bit about it..." required data-msg="Please write a short message"></textarea><p class="field-error" aria-live="polite"></p></div>
     <div class="form-foot">
       <p class="form-note">Sending opens your email app with the message ready to go.</p>
       <button class="btn btn-light btn-send" type="submit">Send message {% include icon.html name="send" %}</button>
